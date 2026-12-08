@@ -2,6 +2,28 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<script>
+/* cud.labs: bu uygulama https://cudlabs.com/mini/HHBahn/ adresine taşındı.
+   Eski adresten (ceude.github.io) açılınca tarayıcıdaki kayıtlarla (localStorage) birlikte
+   yeni adrese geçer; yeni adreste bu kayıtları, yoksa, yerine koyar. */
+(function () {
+  var NEW = 'https://cudlabs.com/mini/HHBahn/', KEY = 'cudmove';
+  try {
+    if (location.hostname === 'ceude.github.io') {
+      var rest = location.pathname.replace(/^\/[^\/]+\/?/, ''), d = {}, n = 0;
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); d[k] = localStorage.getItem(k); n++; }
+      location.replace(NEW + rest + location.search + (n ? '#' + KEY + '=' + encodeURIComponent(JSON.stringify(d)) : location.hash));
+      document.write('<plaintext style="display:none">'); // sayfanın geri kalanını çalıştırma
+      return;
+    }
+    if (location.hash.indexOf('#' + KEY + '=') === 0) {
+      var o = JSON.parse(decodeURIComponent(location.hash.slice(KEY.length + 2)));
+      for (var k2 in o) if (localStorage.getItem(k2) === null) localStorage.setItem(k2, o[k2]);
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  } catch (e) { }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="pageTitle">Wochenendkurztrip — Wochenend-Bahntrips</title>
 <meta name="theme-color" content="#EC0016">

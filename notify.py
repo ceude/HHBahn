@@ -24,7 +24,7 @@ SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]
 GMAIL_USER = os.environ["GMAIL_USER"]
 GMAIL_PASS = os.environ["GMAIL_APP_PASSWORD"]
 UNSUB_SECRET = os.environ["UNSUB_SECRET"]
-SITE_URL = os.environ.get("SITE_URL", "https://ceude.github.io/HHBahn")
+SITE_URL = os.environ.get("SITE_URL", "https://cudlabs.com/mini/HHBahn")
 SEND_MAIL = os.environ.get("SEND_MAIL", "true").strip().lower() != "false"
 
 # 1) data.js -> en ucuz kombo
